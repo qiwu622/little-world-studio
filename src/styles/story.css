@@ -1,0 +1,445 @@
+.storyDesk,
+.nodeSheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.storyTop,
+.storyHistory,
+.nodeTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.storyTop {
+  padding: 9px 12px;
+  background: #f5f8f5;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.storyTop strong {
+  font-size: 15px;
+  color: var(--brand);
+}
+.storyTop small {
+  font-size: 12px;
+}
+.openFree,
+.addBranch {
+  min-height: 36px;
+  padding-inline: 11px;
+  color: var(--brand);
+  font-weight: 600;
+}
+.storyHistory {
+  margin-left: auto;
+  gap: 5px;
+}
+.storyHistory button,
+.nodeTitle > .plain,
+.branchRow > .plain {
+  min-height: 34px;
+  width: 34px;
+  flex: none;
+  padding: 0;
+}
+.storyGrid {
+  display: grid;
+  grid-template-columns: clamp(120px, 24%, 155px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.outline {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  padding-right: 8px;
+}
+.outline > strong {
+  display: block;
+  margin: 7px 0 12px 6px;
+}
+.nodeList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  --row: 54px;
+  max-height: calc(6 * var(--row));
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 2px;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.nodeList button {
+  justify-content: start;
+  padding: 6px 7px;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid transparent;
+  height: calc(var(--row) - 4px);
+  scroll-snap-align: start;
+  padding-block: 3px;
+  box-shadow: none;
+  min-width: 0;
+}
+.nodeList button[aria-pressed='true'] {
+  background: #f1f6f3;
+  border-color: #9eb9ac;
+}
+.nodeList button > span:first-child {
+  align-self: start;
+  color: #64776e;
+  font:
+    12px/21px Consolas,
+    monospace;
+}
+.nodeList button > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nodeList small {
+  display: block;
+  font-size: 11px;
+}
+.storyDesk select,
+.reconnect select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 5px;
+  height: 40px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.storyDesk select:focus-visible,
+.reconnect select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.outline select {
+  display: none;
+}
+.reconnect {
+  display: grid;
+  gap: 12px;
+}
+.readText {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 5px 6px;
+  min-width: 0;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  font-size: 15px;
+  border: 0;
+  box-shadow: none;
+}
+.readText svg {
+  color: #768a80;
+}
+.readText:focus-visible {
+  background: #f4f7f5;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .readText:hover:not(:disabled) {
+    background: #f4f7f5;
+    box-shadow: none;
+  }
+  .readText:hover svg {
+    color: var(--brand);
+  }
+}
+.editText {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: start;
+  gap: 6px;
+}
+.finishEdit {
+  min-height: 34px;
+  padding: 0;
+  color: var(--brand);
+  margin-top: 3px;
+}
+.editText .field > .line {
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+.withToggle .readText strong {
+  white-space: nowrap;
+  font-size: 14px;
+}
+.withToggle .readText {
+  gap: 16px;
+  padding: 0;
+}
+.withToggle .readText span {
+  font-size: 14px;
+  color: var(--brand);
+}
+.sceneHeading {
+  flex: 1;
+  min-width: 0;
+}
+.sceneHeading small,
+.opening small {
+  display: block;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #86613a;
+  letter-spacing: 0.06em;
+}
+.nodeTitle .art,
+.opening .art {
+  width: 78px;
+  height: 64px;
+  border-radius: 8px;
+  object-position: 68% center;
+}
+.opening {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.opening .art {
+  width: 106px;
+  height: 86px;
+}
+.sceneHeading .readText,
+.storyForm [data-edit$='.title'] {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nodeSheet > .readText,
+.opening .readText,
+.storyForm > .readText:not([data-edit$='.title']) {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.nodeSheet textarea {
+  height: 90px;
+  line-height: 1.7;
+}
+.storyOptions > strong,
+.branchHeader strong {
+  font-size: 13px;
+  color: var(--muted);
+}
+.storyOptions > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.branchHeader,
+.branchRow,
+.storyOption {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 16px minmax(0, 1fr) 34px;
+  gap: 5px;
+  align-items: center;
+}
+.storyOption {
+  grid-template-columns: 26px minmax(0, 1fr);
+  padding: 5px 0;
+}
+.branchHeader {
+  margin-top: 7px;
+}
+.branchHeader strong:first-child {
+  grid-column: span 2;
+}
+.branchHeader strong:last-child {
+  grid-column: 4;
+  padding-left: 5px;
+}
+.branchRow,
+.storyOption {
+  border-top: 1px solid var(--line);
+}
+.branchRow {
+  padding-top: 9px;
+}
+.branchLetter {
+  font:
+    600 13px/26px Georgia,
+    serif;
+  border-radius: 50%;
+  background: #f6f1e7;
+  color: #775531;
+  text-align: center;
+}
+.branchRow > svg {
+  color: var(--muted);
+}
+.storyDesk :is(.branchRow, .routePath) select {
+  background-color: #f2f6f3;
+  color: var(--brand);
+  border-color: transparent;
+  font-size: 14px;
+  width: 100%;
+}
+.storyDesk .routePath select {
+  background: white;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .storyDesk :is(.branchRow, .routePath) select:hover {
+    background: #f2f6f3;
+    border-color: #aabfb4;
+  }
+}
+.branchRow .editText {
+  grid-column: 2/-1;
+}
+.branchRow:has(.editText) > svg {
+  grid-column: 3;
+}
+@media (hover: hover) {
+  .branchRow .plain:hover,
+  .nodeTitle .plain:hover {
+    color: var(--danger);
+    background: #fbf4f1;
+  }
+}
+.addBranch {
+  justify-self: start;
+  font-size: 13px;
+  border-style: dashed;
+}
+.nodeSheet > small {
+  font-size: 12px;
+}
+@container editor (max-width:545px) {
+  .storyGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .outline {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+  }
+  .outline strong {
+    margin: 0;
+  }
+  .nodeList {
+    display: none;
+  }
+  .outline select {
+    display: block;
+    flex: 1;
+  }
+  .storyTop {
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  .storyTop small {
+    flex: 1;
+    min-width: 70px;
+  }
+  .storyHistory {
+    gap: 4px;
+  }
+  .branchRow,
+  .branchHeader {
+    gap: 4px;
+    grid-template-columns: 24px minmax(0, 1fr) 14px minmax(0, 1fr) 30px;
+  }
+  .branchRow > .plain {
+    width: 30px;
+  }
+  .branchRow select,
+  .branchRow input {
+    font-size: 13px;
+  }
+}
+@media (max-height: 820px) {
+  .storyDesk,
+  .nodeSheet {
+    gap: 9px;
+  }
+  .nodeList {
+    max-height: calc(5 * var(--row));
+  }
+  .nodeSheet textarea {
+    height: 74px;
+  }
+  .storyTop {
+    padding-block: 5px;
+  }
+}
+
+.withToggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+}
+.withToggle .toggle {
+  height: 40px;
+}
+@container editor (max-width:400px) {
+  .opening .art,
+  .nodeTitle .art {
+    width: 54px;
+    height: 58px;
+  }
+  .opening {
+    gap: 5px;
+  }
+  .branchRow,
+  .branchHeader {
+    grid-template-columns: 24px minmax(0, 1fr) 32px;
+  }
+  .branchHeader strong:last-child {
+    display: none;
+  }
+  .branchRow:has(.editText) > svg,
+  .branchRow > svg {
+    grid-column: 1;
+    justify-self: center;
+  }
+  .branchRow > .plain {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .branchRow .editText {
+    grid-column: 2;
+  }
+  .branchRow select {
+    grid-column: 2/-1;
+  }
+  .branchRow .readText {
+    min-height: 34px;
+  }
+  .withToggle .readText {
+    gap: 7px;
+  }
+  .withToggle {
+    gap: 7px;
+  }
+  .withToggle .toggle {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  .withToggle .toggle svg {
+    display: none;
+  }
+  .withToggle .field {
+    column-gap: 7px;
+  }
+}

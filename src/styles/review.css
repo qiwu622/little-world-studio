@@ -1,0 +1,176 @@
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 3px 6px;
+}
+.review .cover {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.review .cover img {
+  border-radius: 11px;
+  height: clamp(100px, 13.5vh, 144px);
+}
+.review h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 6px 0 4px;
+}
+.coverMeta,
+.coverMeta span,
+.trial,
+.releaseTitle,
+.reviewRow {
+  display: flex;
+  align-items: center;
+}
+.coverMeta {
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  color: var(--tone);
+  font-size: 13px;
+}
+.coverMeta span {
+  gap: 6px;
+}
+.coverMeta button {
+  margin-left: auto;
+  gap: 5px;
+}
+.nowPlaying {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.resumeTrial {
+  display: none;
+}
+@media (max-width: 940px) {
+  .resumeTrial {
+    display: inline-flex;
+  }
+  .nowPlaying {
+    display: none;
+  }
+}
+.coverMeta i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--tone);
+  border-right: 4px solid var(--detail);
+}
+.trial {
+  background: var(--paper);
+  color: var(--tone);
+  padding: 12px 14px;
+  border-left: 3px solid var(--detail);
+  border-radius: 2px 10px 10px 2px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trial strong {
+  display: block;
+  font-size: 15px;
+}
+.trial small {
+  display: block;
+  margin-top: 3px;
+}
+.trial button {
+  padding-inline: 12px;
+  font-weight: 600;
+}
+.reviewRow {
+  gap: 12px;
+}
+.reviewRow > span {
+  min-width: 4em;
+  color: var(--muted);
+  font-size: 13px;
+  flex: none;
+}
+.reviewRow strong {
+  flex: 1;
+  min-width: 0;
+}
+.reviewRow .plain {
+  font-weight: 500;
+  gap: 5px;
+}
+.releaseNote {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.releaseTitle {
+  gap: 7px;
+  color: var(--brand);
+}
+.releaseNote p {
+  font-size: 13px;
+}
+.review .spareNote {
+  background: #faf6ed;
+  border-radius: 8px;
+  color: #795120;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.review .spareNote svg {
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+#phone-screen:focus-visible {
+  outline: 3px solid var(--tone);
+  outline-offset: -4px;
+}
+@container editor (max-width:465px) {
+  .review .cover {
+    grid-template-columns: 25% minmax(0, 1fr);
+    gap: 10px;
+  }
+  .coverMeta button span {
+    display: none;
+  }
+  .review .cover img {
+    height: 90px;
+  }
+  .review h2 {
+    font-size: 18px;
+  }
+  .review .cover p {
+    font-size: 13px;
+  }
+  .trial {
+    padding: 10px;
+  }
+  .reviewRow {
+    gap: 6px;
+  }
+  .reviewRow .plain {
+    padding: 0 4px;
+  }
+  .coverMeta {
+    gap: 4px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 820px) {
+  .review {
+    gap: 11px;
+  }
+  .releaseNote {
+    padding-top: 10px;
+  }
+  .trial {
+    padding-block: 9px;
+  }
+}

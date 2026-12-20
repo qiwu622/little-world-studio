@@ -1,0 +1,230 @@
+.phone[data-player='radio'] .hero {
+  height: 178px;
+}
+.phone[data-player='radio'] .copy {
+  padding: 15px 24px 0;
+  text-align: left;
+  height: 103px;
+}
+.phone[data-player='radio'] .copy h2 {
+  font:
+    650 26px/1.3 'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 1px;
+}
+.phone[data-player='radio'] .copy p {
+  margin-left: 0;
+  line-height: 1.45;
+  text-wrap: wrap;
+}
+.phone .radioActivity {
+  padding-bottom: 23px;
+  justify-content: space-between;
+}
+.receiver {
+  background: color-mix(in srgb, var(--tone) 55%, #11201e);
+  color: #fbf8ee;
+  border-radius: 15px;
+  padding: 3px 18px 15px;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 0 0 3px #ffffff20,
+    inset 0 0 0 1px #0004;
+}
+.phone.dark .receiver {
+  background: #142322;
+}
+.station {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+}
+.station span:first-child {
+  font:
+    600 18px/1.2 Consolas,
+    monospace;
+  letter-spacing: 0.03em;
+}
+.station span:nth-child(2) {
+  color: #edf2f0;
+}
+.phone .receiver .slowDemo {
+  margin-left: auto;
+  padding: 0 8px;
+  font-size: 13px;
+  min-height: 36px;
+  color: #243e47;
+  border-color: transparent;
+  background: #fff;
+  box-shadow: none;
+}
+.phone .receiver .slowDemo:is(:disabled, :active) {
+  color: #1c3028;
+  background: #ffda99;
+  border-color: #ffda99;
+}
+@media (hover: hover) {
+  .phone .receiver .slowDemo:enabled:hover {
+    color: #1c3028;
+    background: #ffefd5;
+  }
+}
+.phone .receiver .slowDemo:focus-visible {
+  outline-color: white;
+}
+.phone .audioSwitch {
+  margin-right: -9px;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+}
+.phone .audioSwitch:active:not(:disabled) {
+  color: #ffe1a7;
+  background: #ffffff14;
+}
+@media (hover: hover) {
+  .phone .audioSwitch:hover {
+    color: #ffe1a7;
+    background: #ffffff14;
+  }
+}
+.phone .audioSwitch:focus-visible {
+  outline-color: white;
+  outline-offset: -3px;
+}
+.dial {
+  display: flex;
+  position: relative;
+  align-items: end;
+  justify-content: space-between;
+  height: 24px;
+  border-bottom: 1px solid #d8ebdf60;
+}
+.dial i {
+  height: 7px;
+  width: 1px;
+  background: #f3f2df80;
+}
+.dial i:nth-child(5n + 1) {
+  height: 15px;
+  background: #f3f2df;
+}
+.dial b {
+  position: absolute;
+  bottom: -4px;
+  height: 27px;
+  width: 3px;
+  border-radius: 2px;
+  background: #ffc87e;
+  box-shadow: 0 0 9px #f8c4816b;
+  transition: left 0.13s ease-out;
+}
+.pulseTrack {
+  margin-top: 16px;
+  display: flex;
+  gap: 9px;
+}
+.pulseTrack span {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  border-radius: 5px;
+  color: #c9dbda;
+  background: #081a253b;
+  font:
+    600 19px/31px Consolas,
+    monospace;
+}
+.pulseTrack .onAir {
+  background: #ffda99;
+  color: #23342c;
+}
+.pulseTrack .hit {
+  background: #e5efe5;
+  color: #1d4337;
+}
+.pulseTrack .miss {
+  background: #ffcab4;
+  color: #752d1f;
+  text-decoration: line-through;
+}
+.phone .radioStatus {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--tone);
+  margin: 0;
+}
+.piano {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  padding-bottom: 4px;
+}
+.phone .piano button {
+  position: relative;
+  height: 106px;
+  flex-direction: column;
+  color: var(--tone);
+  gap: 7px;
+  border-radius: 9px 9px 13px 13px;
+  box-shadow:
+    0 4px 0 var(--rim),
+    0 6px 5px #1424260d;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s;
+}
+.piano span {
+  font:
+    600 28px/1.15 'Segoe UI',
+    sans-serif;
+}
+.piano small {
+  font:
+    14px/1.2 Consolas,
+    monospace;
+  color: var(--label);
+}
+.phone .piano .picked,
+.phone .piano button:active:not(:disabled) {
+  background: var(--soft);
+  box-shadow:
+    inset 0 4px 8px #24302814,
+    0 2px 0 var(--detail);
+  border-color: var(--detail);
+}
+.phone .piano .picked:before {
+  content: '';
+  height: 5px;
+  width: 27px;
+  border-radius: 5px;
+  background: var(--detail);
+  position: absolute;
+  top: 9px;
+}
+
+@keyframes sweepBeat {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .receiver[data-phase='playing'] .onAir i {
+    position: absolute;
+    inset: auto 0 -7px;
+    height: 3px;
+    border-radius: 3px;
+    background: #ffda99;
+    transform-origin: left;
+    animation: sweepBeat var(--light-time) linear both;
+  }
+}

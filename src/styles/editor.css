@@ -1,0 +1,489 @@
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #cfd7d2 transparent;
+}
+.inner {
+  width: min(84%, 670px);
+  margin: auto;
+}
+.scroll > .inner {
+  padding: clamp(16px, 2.7vh, 34px) 0 12px;
+}
+.line,
+.ctitle {
+  justify-content: space-between;
+  gap: 10px;
+}
+h1 {
+  font-size: 25px;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+}
+.ctitle {
+  margin-bottom: clamp(10px, 1.6vh, 22px);
+}
+#progress {
+  font-variant-numeric: tabular-nums;
+}
+.part {
+  border-top: 1px solid var(--line);
+}
+.part:last-child {
+  border-bottom: 1px solid var(--line);
+}
+button.acc {
+  width: 100%;
+  min-height: clamp(46px, 6.4vh, 66px);
+  padding: 0 3px 0 0;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 16px;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+}
+.acc span {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font: 600 14px/1 'Segoe UI';
+  border: 1px solid var(--edge);
+  display: grid;
+  place-items: center;
+}
+.active .acc span {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.active .acc {
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .acc:hover:not(:disabled) {
+    box-shadow: none;
+    background: #f7f9f7;
+  }
+}
+.form {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 5px 0 var(--gap);
+}
+.fieldTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 21px;
+}
+button.restore {
+  font: 500 12px/1.5 'Microsoft YaHei';
+  color: var(--brand);
+  padding: 0 4px;
+  min-height: 27px;
+  box-shadow: none;
+  border: 0;
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  button.restore:hover {
+    background: var(--pale);
+  }
+}
+.field.limit small,
+.field.limit:focus-within small {
+  color: #8a481d;
+  font-weight: 600;
+}
+
+.acc[aria-disabled='true'] {
+  cursor: default;
+}
+.acc[aria-disabled='true']:hover {
+  background: white;
+}
+.field,
+.prefs > div {
+  min-width: 0;
+  scroll-margin: 12px;
+}
+.field > .line,
+.prefs .line {
+  margin-bottom: 8px;
+  min-height: 21px;
+}
+label,
+.line strong {
+  font-weight: 600;
+  color: #324038;
+}
+.line small {
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.cards button {
+  display: block;
+  position: relative;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  white-space: normal;
+  min-width: 0;
+}
+.cards .art {
+  height: clamp(76px, 10.8vh, 138px);
+  transition: transform 0.32s;
+}
+.cards span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  background: white;
+  position: relative;
+}
+.cards b {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  background: white;
+  color: var(--brand);
+  box-shadow: 0 1px 6px #08241f40;
+  width: 23px;
+  height: 23px;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.16s,
+    transform 0.16s;
+}
+.cards [aria-pressed='true'] b {
+  opacity: 1;
+  transform: none;
+}
+.cards button[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px var(--brand);
+}
+@media (hover: hover) {
+  .cards button:hover img {
+    transform: scale(1.045);
+  }
+}
+.input {
+  position: relative;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  line-height: 1.55;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: white;
+  padding: 10px 14px;
+  resize: none;
+  font-size: 15px;
+  outline: none;
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
+  caret-color: var(--brand);
+  scrollbar-width: thin;
+}
+@media (hover: hover) {
+  input:hover,
+  textarea:hover {
+    border-color: #9baea2;
+  }
+}
+input:focus,
+textarea:focus {
+  border-color: #386350;
+  box-shadow: 0 0 0 3px #31594412;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #758179;
+}
+input::selection,
+textarea::selection {
+  background: #d6e7df;
+  color: var(--ink);
+}
+.field:focus-within label,
+.field:focus-within small {
+  color: var(--brand);
+}
+.field small {
+  font-variant-numeric: tabular-nums;
+  color: #66736c;
+}
+.fieldError {
+  color: var(--danger);
+  font-size: 13px;
+}
+.fieldError:not(:empty) {
+  margin-top: 6px;
+}
+[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.prefs {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.seg button {
+  padding: 0 5px;
+  gap: 6px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.appearance {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+}
+.appearance .iconChoice {
+  width: 44px;
+  height: 44px;
+}
+.themeBtn {
+  display: flex;
+  width: 100%;
+  gap: 7px;
+  justify-content: flex-start;
+  padding: 0 9px;
+  min-height: 44px;
+}
+.themeBtn svg {
+  margin-left: auto;
+}
+.swatch {
+  display: flex;
+  border-radius: 5px;
+  overflow: hidden;
+  width: 34px;
+  min-width: 12px;
+  height: 22px;
+  border: 1px solid #21373019;
+}
+.swatch i {
+  flex: 1;
+  background: var(--tone);
+}
+.swatch i:nth-child(2) {
+  background: var(--detail);
+}
+.swatch i:last-child {
+  background: var(--soft);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: clamp(12px, 1.8vh, 20px) 0;
+  background: white;
+  z-index: 1;
+}
+.row {
+  gap: 13px;
+}
+.prev,
+.reset {
+  min-height: 44px;
+}
+.reset {
+  color: #4f6159;
+}
+#field-raw {
+  margin-top: 9px;
+  font:
+    15px/1.65 Consolas,
+    monospace;
+  height: 240px;
+  padding: 14px;
+}
+.notice {
+  font-size: 13px;
+  color: var(--danger);
+  margin-bottom: 10px;
+}
+.toggle {
+  min-height: 36px;
+  font-size: 13px;
+}
+#raw {
+  font:
+    15px/1.65 Consolas,
+    monospace;
+  height: 240px;
+  margin-top: 8px;
+}
+.keys,
+.sequence {
+  display: flex;
+  gap: 9px;
+  margin: 13px 0;
+}
+
+.keys button {
+  flex: 1;
+  min-height: 52px;
+}
+.review,
+.body {
+  overflow-wrap: anywhere;
+}
+.review p,
+.body p,
+.beats p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+dialog {
+  width: min(440px, 92vw);
+  max-width: none;
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 25px 100px #10221c38;
+  padding: 22px 25px;
+  color: var(--ink);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+dialog::backdrop {
+  background: #172e284a;
+  backdrop-filter: blur(3px);
+}
+dialog h2 {
+  font-size: 20px;
+}
+.body {
+  overflow: auto;
+  min-height: 0;
+  padding: 3px;
+  overscroll-behavior: contain;
+}
+.body p + p {
+  margin-top: 14px;
+}
+.end {
+  justify-content: flex-end;
+  gap: 12px;
+}
+.end button {
+  height: 44px;
+}
+.iconGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.iconGrid button {
+  flex-direction: column;
+  padding: 14px 4px;
+}
+.themeDialog {
+  width: min(650px, 94vw);
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.autoTone {
+  width: 100%;
+  margin: 12px 0 16px;
+  min-height: 44px;
+}
+.tone {
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  white-space: normal;
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  padding: 15px 4px 13px;
+  border-bottom: 1px solid var(--line);
+  color: var(--tone);
+}
+.sample b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'STKaiti', 'KaiTi', serif;
+  font-size: 19px;
+}
+.sample em {
+  background: white;
+  box-shadow: 0 2px 0 var(--detail);
+  border: 1px solid var(--tone);
+  padding: 4px 12px;
+  font: 500 12px/1.5 'Microsoft YaHei';
+  border-radius: 7px;
+}
+.toneName {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 12px;
+}
+[aria-pressed='false'] .toneName svg,
+.autoTone[aria-pressed='false'] svg:last-child {
+  visibility: hidden;
+}
+
+.resumeBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6%;
+  background: #f2f6f3;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--brand);
+}
+.resumeBar button {
+  min-height: 34px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+@container editor (max-width:380px) {
+  .resumeBar {
+    padding: 6px 4%;
+    font-size: 12px;
+  }
+}

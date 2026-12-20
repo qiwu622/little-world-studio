@@ -1,0 +1,76 @@
+.creatorGuide .guideWork {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  background: var(--pale);
+  padding-right: 10px;
+  overflow: hidden;
+}
+.guideWork .art {
+  width: 30%;
+  height: 80px;
+}
+.guideWork strong {
+  display: block;
+  font-size: 17px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.creatorGuide ol {
+  margin: 20px 0 14px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.creatorGuide li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.creatorGuide li + li {
+  margin-top: 14px;
+}
+.creatorGuide li span {
+  flex: none;
+  width: 26px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  font-size: 13px;
+}
+.creatorGuide li[aria-current] span {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+.creatorGuide li p {
+  font-size: 14px;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+.creatorGuide small {
+  display: block;
+  line-height: 1.65;
+}
+.creatorGuide .primary {
+  margin-top: 16px;
+  width: 100%;
+  min-height: 44px;
+}
+.restoreConfig {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.restoreConfig small {
+  flex: 1 1 175px;
+  line-height: 1.65;
+}
+.restoreConfig button {
+  font-size: 14px;
+}

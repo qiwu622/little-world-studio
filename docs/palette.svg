@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" role="img" aria-labelledby="title desc">
+  <title id="title">小小世界 · MVP 色彩提案</title>
+  <desc id="desc">工作台、心情回信、合拍电台、雾港夜班。各行从左到右展示底色、墨色、主色、点缀色。</desc>
+  <rect width="960" height="464" rx="16" fill="#FFFFFF"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#163432">
+    <text x="28" y="34" font-size="16">场景</text>
+    <text x="192" y="34" font-size="16">底色</text>
+    <text x="382" y="34" font-size="16">墨色</text>
+    <text x="572" y="34" font-size="16">主色</text>
+    <text x="762" y="34" font-size="16">点缀色</text>
+    <g transform="translate(0 52)">
+      <text x="28" y="35" font-size="21" font-weight="600">工作台</text>
+      <text x="28" y="61" font-size="16" fill="#13665F">松石青</text>
+      <rect x="192" width="174" height="84" rx="8" fill="#F3F5F4"/>
+      <text x="206" y="67" font-family="Consolas, monospace" font-size="16" fill="#163432">#F3F5F4</text>
+      <rect x="382" width="174" height="84" rx="8" fill="#163432"/>
+      <text x="396" y="67" font-family="Consolas, monospace" font-size="16" fill="#F3F5F4">#163432</text>
+      <rect x="572" width="174" height="84" rx="8" fill="#13665F"/>
+      <text x="586" y="67" font-family="Consolas, monospace" font-size="16" fill="#FFFFFF">#13665F</text>
+      <rect x="762" width="174" height="84" rx="8" fill="#AED6C8"/>
+      <text x="776" y="67" font-family="Consolas, monospace" font-size="16" fill="#163432">#AED6C8</text>
+    </g>
+    <g transform="translate(0 152)">
+      <text x="28" y="35" font-size="21" font-weight="600">心情回信</text>
+      <text x="28" y="61" font-size="16" fill="#983F54">胭脂红</text>
+      <rect x="192" width="174" height="84" rx="8" fill="#FBF3E9"/>
+      <text x="206" y="67" font-family="Consolas, monospace" font-size="16" fill="#452C34">#FBF3E9</text>
+      <rect x="382" width="174" height="84" rx="8" fill="#452C34"/>
+      <text x="396" y="67" font-family="Consolas, monospace" font-size="16" fill="#FBF3E9">#452C34</text>
+      <rect x="572" width="174" height="84" rx="8" fill="#983F54"/>
+      <text x="586" y="67" font-family="Consolas, monospace" font-size="16" fill="#FFFFFF">#983F54</text>
+      <rect x="762" width="174" height="84" rx="8" fill="#DF9D82"/>
+      <text x="776" y="67" font-family="Consolas, monospace" font-size="16" fill="#452C34">#DF9D82</text>
+    </g>
+    <g transform="translate(0 252)">
+      <text x="28" y="35" font-size="21" font-weight="600">合拍电台</text>
+      <text x="28" y="61" font-size="16" fill="#294DA0">群青</text>
+      <rect x="192" width="174" height="84" rx="8" fill="#EFF2F8"/>
+      <text x="206" y="67" font-family="Consolas, monospace" font-size="16" fill="#172D50">#EFF2F8</text>
+      <rect x="382" width="174" height="84" rx="8" fill="#172D50"/>
+      <text x="396" y="67" font-family="Consolas, monospace" font-size="16" fill="#EFF2F8">#172D50</text>
+      <rect x="572" width="174" height="84" rx="8" fill="#294DA0"/>
+      <text x="586" y="67" font-family="Consolas, monospace" font-size="16" fill="#FFFFFF">#294DA0</text>
+      <rect x="762" width="174" height="84" rx="8" fill="#EAB557"/>
+      <text x="776" y="67" font-family="Consolas, monospace" font-size="16" fill="#172D50">#EAB557</text>
+    </g>
+    <g transform="translate(0 352)">
+      <text x="28" y="35" font-size="21" font-weight="600">雾港夜班</text>
+      <text x="28" y="61" font-size="16" fill="#176257">孔雀绿</text>
+      <rect x="192" width="174" height="84" rx="8" fill="#E8F0ED"/>
+      <text x="206" y="67" font-family="Consolas, monospace" font-size="16" fill="#102E35">#E8F0ED</text>
+      <rect x="382" width="174" height="84" rx="8" fill="#102E35"/>
+      <text x="396" y="67" font-family="Consolas, monospace" font-size="16" fill="#E8F0ED">#102E35</text>
+      <rect x="572" width="174" height="84" rx="8" fill="#176257"/>
+      <text x="586" y="67" font-family="Consolas, monospace" font-size="16" fill="#FFFFFF">#176257</text>
+      <rect x="762" width="174" height="84" rx="8" fill="#E1AC68"/>
+      <text x="776" y="67" font-family="Consolas, monospace" font-size="16" fill="#102E35">#E1AC68</text>
+    </g>
+  </g>
+</svg>

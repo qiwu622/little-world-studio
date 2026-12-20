@@ -1,0 +1,482 @@
+.preview {
+  flex: 1;
+  isolation: isolate;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.55vh, 24px);
+  padding: clamp(12px, 2.25vh, 28px) 0;
+  background: #a0afa0;
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  object-position: 50% 48%;
+}
+.preview:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #13251909;
+  pointer-events: none;
+}
+.tools,
+.log {
+  z-index: 2;
+  width: calc(100% - 72px);
+  max-width: 690px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 18px #112a2214;
+  border-radius: 13px;
+  min-width: 0;
+  gap: 14px;
+}
+.tools {
+  padding: 9px 13px 9px 20px;
+  justify-content: space-between;
+}
+.live {
+  gap: 9px;
+  white-space: nowrap;
+  margin-right: auto;
+  font-weight: 600;
+}
+.live b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #438262;
+}
+.stale .live {
+  gap: 5px;
+  font-size: 12px;
+  color: var(--danger);
+}
+.stale .live b {
+  background: var(--danger);
+}
+.controls,
+.utility {
+  gap: 7px;
+}
+.utility {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.utility button,
+.controls button {
+  font-size: 13px;
+  min-height: 38px;
+  padding: 0 13px;
+}
+.utility .icon {
+  width: auto;
+  gap: 7px;
+}
+.controls button {
+  min-width: 60px;
+}
+.deviceCanvas {
+  position: relative;
+  height: max(100%, calc(832px * var(--scale, 0.7) + 4px));
+  overflow: clip;
+}
+.preview.enlarged {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: auto;
+}
+.showphone .preview.enlarged {
+  margin-top: 0;
+}
+.enlarged .deviceCanvas {
+  min-width: 395px;
+}
+.device {
+  z-index: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #294f4299 transparent;
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 0;
+}
+.frame {
+  transform: translate(-50%, -50%) scale(var(--scale, 0.7));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 10px;
+  border-radius: 56px;
+  background: #191c19;
+  box-shadow:
+    inset 0 0 0 2px #85867d,
+    inset 0 0 0 4px #494b43,
+    0 22px 42px -11px #17221c77,
+    0 4px 8px #14291f40;
+}
+.frame:before {
+  position: absolute;
+  content: '';
+  height: 60px;
+  left: -2px;
+  width: 3px;
+  border-radius: 3px;
+  background: #48474b;
+  top: 165px;
+  box-shadow:
+    0 74px #48474b,
+    396px 39px #48474b;
+}
+.phone {
+  width: 375px;
+  height: 812px;
+  border-radius: 47px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #202d26;
+  background: var(--paper);
+  --card: white;
+  --rim: color-mix(in srgb, var(--tone) 22%, white);
+  --label: #526258;
+}
+.phone.dark {
+  background: #1e2723;
+  color: #f4f5ef;
+  --card: #313b36;
+  --label: #d7dfd9;
+  --rim: #6a7970;
+}
+/* 每张作品卡都有独立的内联配色，按自己的主题生成深色模式文字。 */
+.phone.dark,
+.phone.dark .library > button {
+  --tone: color-mix(in srgb, var(--detail) 32%, white) !important;
+  --soft: #435047 !important;
+}
+.phone button {
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--rim);
+}
+.ios {
+  height: 47px;
+  padding: 0 29px 0 35px;
+  justify-content: space-between;
+  position: relative;
+  font-size: 16px;
+}
+.island {
+  height: 31px;
+  width: 106px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101112;
+  border-radius: 20px;
+}
+.navSpace {
+  width: 76px;
+}
+.mobnav {
+  height: 52px;
+  justify-content: space-between;
+  padding: 0 14px 7px;
+  font-size: 17px;
+}
+.mobnav button {
+  height: 44px;
+  width: 76px;
+  gap: 3px;
+  padding: 0;
+  font-size: 15px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.mobnav button:last-child {
+  justify-content: end;
+  padding-right: 12px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.copy {
+  padding: 23px 20px 0;
+  text-align: center;
+}
+.copy h2 {
+  font:
+    700 30px/1.34 'STKaiti',
+    'KaiTi',
+    serif;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--tone);
+}
+.copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 5px auto 0;
+  max-width: 310px;
+  color: var(--label);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.activity {
+  min-height: 0;
+  padding: 0 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.activity h3 {
+  font-size: 17px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.phone .action {
+  color: var(--tone);
+  border-color: var(--tone);
+  box-shadow: 0 2px 0 var(--detail);
+}
+.phonebottom {
+  padding: 0 24px 44px;
+}
+.action {
+  width: 100%;
+  height: 59px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 12px;
+}
+.phone button:not(:disabled):active {
+  background: var(--soft);
+}
+.handle {
+  position: absolute;
+  bottom: 11px;
+  background: currentColor;
+  width: 124px;
+  height: 5px;
+  border-radius: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.hint {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: var(--brand);
+  font-size: 14px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.loading {
+  padding: 22px;
+}
+.loading div,
+.loading b {
+  display: block;
+  height: 210px;
+  border-radius: 12px;
+  background: var(--rim);
+  margin: 20px 0;
+}
+.loading b {
+  height: 23px;
+  width: 80%;
+}
+.fail {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  height: 85%;
+  padding: 48px;
+}
+.light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.light:before,
+.light:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.light:before {
+  background: radial-gradient(ellipse at 89% 49%, #ffe0a845, transparent 24%);
+  mix-blend-mode: screen;
+}
+.light:after {
+  background: radial-gradient(
+    ellipse 28% 32% at var(--x, 88%) var(--y, 54%),
+    #fff1ce28,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview:hover .light:after {
+    opacity: 1;
+  }
+}
+.light i {
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: var(--w);
+  height: 2px;
+  background: #fff8d4;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px #fff1ab;
+  opacity: 0;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 14%, #ffefa93d 48%, transparent 69%);
+  pointer-events: none;
+  opacity: 0;
+}
+.frame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 2px 2px 2px #fff7dc77,
+    inset -1px -1px 2px #e6f7ed44;
+}
+.preview:has(.dark) .bg {
+  filter: brightness(0.54) saturate(0.74);
+}
+.preview:has(.dark) .light {
+  opacity: 0.25;
+}
+.preview:has(.dark) .hero img {
+  filter: brightness(0.86);
+}
+.bg,
+.light,
+.hero img {
+  transition:
+    filter 0.45s,
+    opacity 0.45s;
+}
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-3px) scaleX(0.4);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateX(4px) scaleX(1.2);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glow {
+  0% {
+    opacity: 0;
+    transform: translateX(-66%);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%);
+  }
+}
+@keyframes radiate {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .light i {
+    animation: wave 3.6s ease-in-out var(--delay) infinite;
+  }
+  .hero.swapArt:after {
+    animation: glow 1.45s ease-out both;
+  }
+  .active .form {
+    animation: appear 0.18s ease-out;
+  }
+  .hero.swapArt img,
+  .themeDialog[open] {
+    animation: rise 0.27s ease-out;
+  }
+
+  .loading {
+    animation: radiate 1.4s infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before,
+  :after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .light,
+  .hero:after {
+    display: none;
+  }
+  .cards button:hover img,
+  button.primary:hover svg,
+  button:active {
+    transform: none;
+  }
+}

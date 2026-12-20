@@ -1,0 +1,226 @@
+/* 纸张与抬头相连，固定下方选项的位置。 */
+.phone[data-player='letter'] .hero {
+  height: 191px;
+}
+.phone[data-player='letter'] .copy {
+  height: 109px;
+  position: relative;
+  margin: -20px 20px 0;
+  background: var(--card);
+  border-radius: 8px 8px 0 0;
+  text-align: left;
+  padding: 14px 18px 0;
+  border: 1px solid var(--rim);
+  border-bottom: none;
+}
+.phone[data-player='letter'] .copy h2 {
+  max-width: calc(100% - 92px);
+}
+.phone[data-player='letter'] .copy p {
+  text-wrap: wrap;
+  line-height: 1.4;
+  font-size: 15px;
+}
+.postmark {
+  position: absolute;
+  width: 95px;
+  top: -11px;
+  right: 5px;
+  color: color-mix(in srgb, var(--detail) 70%, var(--tone));
+  transform: rotate(-13deg);
+}
+.letterActivity {
+  padding: 0 20px 20px;
+}
+.letterStage {
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  padding: 0 18px 12px;
+  background: var(--card);
+  border: 1px solid var(--rim);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow:
+    0 5px 0 -2px var(--card),
+    0 6px 0 -2px var(--rim),
+    0 9px 12px -8px #3b382423;
+}
+.postHeading,
+.postHeading span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--tone);
+}
+.postHeading {
+  justify-content: space-between;
+  border-top: 1px dashed var(--rim);
+  font-size: 14px;
+}
+.postHeading small,
+.waitingLetter p {
+  color: var(--label);
+}
+.waitingLetter {
+  align-self: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.waitingLetter h3 {
+  margin: 0 0 10px;
+  font:
+    600 22px/1.5 'KaiTi',
+    serif;
+  color: var(--tone);
+}
+.waitingLetter p {
+  line-height: 1.65;
+  font-size: 14px;
+}
+.letterStage .replyPaper {
+  max-height: 166px;
+  line-height: 29px;
+  font-size: 17px;
+  background: repeating-linear-gradient(
+    transparent 0 28px,
+    color-mix(in srgb, var(--rim) 55%, transparent) 28px 29px
+  );
+  background-attachment: local;
+}
+.letterStage:has(.readNow) .postHeading small {
+  visibility: hidden;
+}
+.letterStage .sign {
+  display: block;
+  text-align: right;
+  font-family: 'KaiTi', serif;
+  font-size: 18px;
+  color: var(--tone);
+}
+.phone .readNow {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  color: var(--tone);
+  border: none;
+  font-size: 14px;
+  padding-inline: 6px;
+  box-shadow: none;
+  min-height: 44px;
+}
+.moodChoices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.moodChoices button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: 14px;
+  flex-direction: column;
+  font-weight: 500;
+  height: 78px;
+  gap: 5px;
+  font-size: 16px;
+}
+.moodChoices .picked {
+  color: var(--tone);
+  border-color: var(--tone);
+  box-shadow:
+    0 0 0 0.5px var(--tone),
+    0 3px 7px #1231230c;
+}
+@media (hover: hover) {
+  .moodChoices button:not(:disabled):hover {
+    border-color: var(--tone);
+    color: var(--tone);
+  }
+}
+.moodChoices .picked:after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  width: 18px;
+  height: 2px;
+  background: var(--detail);
+  border-radius: 3px;
+}
+
+.count4,
+.count5 {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.count4 button,
+.count5 button {
+  flex: 0 1 calc(50% - 5px);
+  height: 46px;
+  flex-direction: row;
+  font-size: 15px;
+}
+.count5 button:nth-child(-n + 3) {
+  flex-basis: calc(33.333% - 6px);
+}
+.count5 button:nth-child(-n + 3) svg {
+  display: none;
+}
+.count4 .picked:after,
+.count5 .picked:after {
+  bottom: 3px;
+}
+
+.postHeading small {
+  margin-left: auto;
+}
+.phone .keepLetter {
+  min-height: 40px;
+  padding: 0 7px;
+  margin-left: 6px;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  color: var(--tone);
+  background: transparent;
+  font:
+    14px 'Microsoft YaHei',
+    sans-serif;
+  gap: 4px;
+}
+.sessionReader .keepLetter {
+  margin-left: auto;
+}
+.phone .keepLetter[aria-pressed='true'] svg {
+  fill: var(--tone);
+}
+@media (hover: hover) {
+  .phone .keepLetter:enabled:hover {
+    background: var(--soft);
+    color: var(--tone);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keepLetter[aria-pressed='true'] svg {
+    animation: tuck 0.36s ease-out;
+  }
+  @keyframes tuck {
+    0% {
+      transform: translateY(-4px);
+      opacity: 0.25;
+    }
+    55% {
+      transform: translateY(2px);
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

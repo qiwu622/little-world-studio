@@ -1,0 +1,380 @@
+/* 事件条独立滚动，条数变化不会挤压手机。 */
+.log {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 9px 12px;
+  gap: 12px;
+  flex: none;
+}
+.logHead {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.logtitle,
+.clear,
+.tail {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 0 9px;
+  gap: 6px;
+}
+.logtitle {
+  font-weight: 600;
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+.logtitle span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.logtitle[aria-expanded='false'] svg:last-child {
+  transform: rotate(180deg);
+}
+.log .clear {
+  grid-column: 3;
+  grid-row: 1;
+}
+.eventList {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: 46px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #aec1b6 transparent;
+  border-left: 1px solid var(--line);
+  padding: 0 10px;
+}
+.eventList small {
+  display: block;
+  line-height: 46px;
+}
+.event {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.event time,
+.event code {
+  font:
+    12px/23px Consolas,
+    monospace;
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+.event time {
+  color: var(--muted);
+  flex: none;
+}
+.eventList:focus-visible {
+  outline: 2px solid var(--brand);
+}
+.log.expanded .eventList {
+  height: clamp(92px, 19vh, 230px);
+}
+@media (min-width: 681px) {
+  .logHead:has(.tail) button {
+    min-height: 23px;
+    font-size: 12px;
+  }
+  .log .tail {
+    border: 0;
+    box-shadow: none;
+    color: var(--brand);
+    background: var(--pale);
+  }
+}
+@media (max-width: 1180px) {
+  .log {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .clear span,
+  .logtitle svg:first-child {
+    display: none;
+  }
+  .eventList {
+    padding: 0 5px;
+  }
+  .event {
+    gap: 6px;
+  }
+  .event time,
+  .event code {
+    font-size: 11px;
+  }
+}
+@media (max-width: 680px), (max-width: 940px) and (max-height: 520px) {
+  .log {
+    grid-template-columns: 1fr auto auto;
+    gap: 3px;
+    padding: 5px 10px;
+  }
+  .logHead {
+    display: contents;
+  }
+  .logtitle {
+    justify-self: start;
+    padding: 0;
+    min-height: 30px;
+  }
+  .log .clear,
+  .log .tail {
+    position: static;
+    grid-row: 1;
+    min-height: 30px;
+    padding: 0 7px;
+  }
+  .log .tail {
+    grid-column: 2;
+  }
+  .eventList {
+    grid-column: 1/-1;
+    grid-row: 2;
+    border: 0;
+    padding: 0;
+    height: 40px;
+  }
+  .event time,
+  .event code {
+    line-height: 20px;
+  }
+  .eventList small {
+    line-height: 36px;
+    font-size: 12px;
+  }
+  .log.expanded .eventList {
+    height: clamp(80px, 14dvh, 160px);
+  }
+}
+/* 共享的手机外框与转场。三种玩法在各自的样式中分配固定空间。 */
+.phone .ios,
+.phone .mobnav,
+.phone .phonebottom,
+.playCover {
+  flex: none;
+}
+.playCover {
+  position: relative;
+}
+.message {
+  padding: 0 2px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.phone :is(.message, .scene h3) {
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.phone :is(.message, .scene h3, button):focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+@keyframes settle {
+  from {
+    opacity: 0.1;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene h3,
+  .scene .message,
+  .phone .copy,
+  .phone .fail,
+  .letterStage h3,
+  .phone .radioStatus {
+    animation: settle 0.42s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+  .phone .library,
+  .phone .scene {
+    animation: ink 0.38s ease-out both;
+  }
+  .storyChoices,
+  .phone .phonebottom,
+  .phone .moodChoices,
+  .phone .piano {
+    animation: appear 0.42s ease-out both;
+  }
+  .phone .replyPaper span {
+    animation: ink 0.43s ease-out both;
+  }
+  .phone .replyPaper {
+    animation: appear 0.35s both;
+  }
+  .event:last-child {
+    animation: appear 0.22s ease-out;
+  }
+  .phone {
+    transition:
+      background-color 0.28s,
+      color 0.28s;
+  }
+}
+
+.playPage:not([hidden]) {
+  display: contents;
+}
+.playPage[hidden] {
+  display: none;
+}
+.phone .playActions {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 12px;
+}
+.phone .bookButton,
+.sessionReader button {
+  color: var(--tone);
+  font-size: 16px;
+  gap: 7px;
+  border-radius: 15px;
+  min-width: 0;
+  padding: 0 6px;
+}
+.phone .bookButton:disabled,
+.sessionReader button:disabled {
+  color: var(--label);
+  opacity: 0.7;
+}
+.sessionReader {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 24px 0;
+}
+.phone[data-player='letter'] .sessionReader {
+  margin: 0 20px;
+  padding: 0 18px;
+  background: var(--card);
+  border-top: 1px dashed var(--rim);
+  border-inline: 1px solid var(--rim);
+}
+.readerHead,
+.readerHead strong,
+.sessionReader h3,
+.sessionReader .phonebottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tone);
+}
+.readerHead {
+  justify-content: space-between;
+  min-height: 44px;
+}
+.readerHead small,
+.sessionReader article small {
+  color: var(--label);
+}
+.sessionReader article {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  font-size: 17px;
+  line-height: 29px;
+  overflow-wrap: anywhere;
+}
+.sessionReader article:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+.sessionReader h3 {
+  font:
+    600 23px/1.4 'KaiTi',
+    serif;
+  margin: 0 0 14px;
+}
+.sessionReader h3 small {
+  font: 14px system-ui;
+}
+.sessionReader article p {
+  white-space: pre-wrap;
+}
+.sessionReader .sender {
+  text-align: right;
+  margin-top: 12px;
+  color: var(--tone);
+}
+.sessionReader .phonebottom {
+  padding-inline: 0;
+}
+.sessionReader .phonebottom button {
+  height: 54px;
+  min-width: 52px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sessionReader article {
+    animation: ink 0.32s ease-out both;
+  }
+  .radioActivity .pulseTrack .hit {
+    animation: ink 0.16s ease-out;
+  }
+}
+
+/* Secondary controls stay reachable alongside a tall, scrollable phone. */
+@media (min-width: 620px) and (max-width: 940px) and (max-height: 520px) {
+  .showphone .preview:not(.enlarged) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+    padding: 8px 3%;
+  }
+  .preview:not(.enlarged) .device {
+    --min-scale: 0.75;
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .preview:not(.enlarged) :is(.tools, .log) {
+    width: 100%;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .preview:not(.enlarged) .tools {
+    flex-wrap: wrap;
+  }
+  .preview:not(.enlarged) .live,
+  .preview:not(.enlarged) .utility span {
+    display: none;
+  }
+  .preview.stale:not(.enlarged) .live {
+    display: flex;
+    flex-basis: 100%;
+  }
+  .preview:not(.enlarged) .utility button {
+    width: 38px;
+  }
+  .preview:not(.enlarged) .log {
+    align-self: start;
+    max-height: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .preview:not(.enlarged) .eventList {
+    height: 60px;
+    max-height: 100%;
+  }
+  .preview:not(.enlarged) .log.expanded .eventList {
+    height: 40dvh;
+  }
+}

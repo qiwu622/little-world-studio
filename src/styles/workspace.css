@@ -1,0 +1,150 @@
+.worksTrigger {
+  position: relative;
+}
+.draftDot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.historyTools,
+.publishActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.historyTools small {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.historyTools button {
+  padding: 0;
+  width: 36px;
+  min-height: 36px;
+  color: var(--brand);
+}
+.historyTools button:disabled {
+  color: #9ba59e;
+  border-color: var(--line);
+  box-shadow: none;
+}
+.worksDialog {
+  width: min(480px, 94vw);
+}
+.workList {
+  display: grid;
+  gap: 10px;
+}
+.workList button {
+  display: flex;
+  gap: 14px;
+  text-align: left;
+  white-space: normal;
+  padding: 9px 13px 9px 9px;
+  border-radius: 13px;
+}
+.workList button[aria-current] {
+  border-color: var(--brand);
+  background: var(--pale);
+}
+.workList .art {
+  width: 80px;
+  height: 64px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.workInfo {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.workInfo strong {
+  font-size: 16px;
+}
+.workInfo small {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  line-height: 1.55;
+}
+.currentWork {
+  font-size: 13px;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.worksDialog .body p {
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+.discardCurrent {
+  margin-top: 12px;
+  color: var(--danger);
+  font-size: 13px;
+}
+.publishActions {
+  margin-top: 18px;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.publishActions button {
+  min-height: 44px;
+}
+@container editor (max-width:390px) {
+  .historyTools small {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  header .guide {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .workList button {
+    gap: 9px;
+    padding: 8px;
+  }
+  .workList .art {
+    width: 58px;
+    height: 56px;
+  }
+  .workInfo strong {
+    font-size: 15px;
+  }
+  .publishActions button {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  header .guide svg {
+    display: none;
+  }
+  header .guide {
+    padding-inline: 8px;
+  }
+  header .worksTrigger {
+    padding-right: 12px;
+  }
+  header {
+    gap: 5px;
+  }
+}
+
+.workInfo small span {
+  white-space: nowrap;
+}
+@media (max-width: 370px) {
+  .workInfo small {
+    font-size: 12px;
+  }
+  .workList button[aria-current] .currentWork {
+    font-size: 12px;
+  }
+}
