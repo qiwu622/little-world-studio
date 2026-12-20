@@ -2,6 +2,9 @@
 
 奥临智能 01B ｜ 杨鼎 ｜ Vite + React + TypeScript
 
+**在线预览**：https://little-world.qiwu.asia  
+**源码仓库**：https://github.com/qiwu622/little-world-studio
+
 选一张模板，改几句话或一段旋律，在旁边的手机里验证自己的创作。三个玩法均在浏览器本地运行，不需要后端、账号或模型密钥。
 
 ![创作台首屏](docs/studio.png)
